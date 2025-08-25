@@ -1,59 +1,44 @@
-# ProductFrontend
+# Product Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+Frontend de Angular para la gestión de productos.
 
-## Development server
+## Requisitos Previos
 
-To start a local development server, run:
+- Node.js (versión 18 o superior)
+- Angular CLI
+- Backend Spring Boot ejecutándose en `http://localhost:8080`
 
+## Instalación
+
+1. Instalar dependencias:
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Desarrollo
 
-## Code scaffolding
+1. Asegúrate de que el backend esté ejecutándose en `http://localhost:8080`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Ejecuta el frontend en modo desarrollo:
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+El frontend estará disponible en `http://localhost:4200`
 
-```bash
-ng generate --help
-```
+## Rutas Disponibles
 
-## Building
+- `/` - Redirige a `/productos`
+- `/productos` - Lista de productos
+- `/**` - Redirige a `/productos`
 
-To build the project run:
+## Estructura del Proyecto
 
-```bash
-ng build
-```
+- `src/app/components/` - Componentes de la aplicación
+- `src/app/services/` - Servicios para comunicación con la API
+- `src/app/models/` - Interfaces y modelos de datos
+- `src/environments/` - Configuración de entornos
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Configuración
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El proyecto está configurado para usar un proxy durante el desarrollo, que redirige las llamadas `/api/*` al backend en `http://localhost:8080`.
